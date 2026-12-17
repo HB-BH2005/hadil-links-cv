@@ -1,200 +1,393 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Hadil Barzani</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Icons -->
+    <title>Hadil Barzani | Data Science & AI</title>
+
+    <meta name="description" content="Hadil Barzani - Data Science and AI Engineering Student at ESI, Rabat.">
+
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
+        :root {
+            --primary: #2563EB;
+            --secondary: #1E40AF;
+            --heading: #0F172A;
+            --text: #475569;
+            --background: #F8FAFC;
+            --white: #FFFFFF;
+            --border: #E2E8F0;
+            --light-blue: #EFF6FF;
         }
 
-        body{
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: Arial, Helvetica, sans-serif;
-            background:#f8fbff;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            min-height:100vh;
-            padding:20px;
-            color:#1e293b;
+            background: var(--background);
+            color: var(--heading);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
         }
 
-        .container{
-            width:100%;
-            max-width:700px;
+        .container {
+            width: 100%;
+            max-width: 800px;
         }
 
-        .card{
-            background:white;
-            padding:45px;
-            border-radius:20px;
-            box-shadow:0 8px 25px rgba(0,0,0,0.08);
-            width:100%;
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
         }
 
-        .top{
-            display:flex;
-            justify-content:flex-end;
-            margin-bottom:25px;
+        /* Language switch */
+
+        .top {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
         }
 
-        button{
-            background:#2563eb;
-            color:white;
-            border:none;
-            padding:10px 18px;
-            border-radius:10px;
-            cursor:pointer;
-            font-size:14px;
-            transition:0.3s;
+        .language-switch {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
         }
 
-        button:hover{
-            background:#1d4ed8;
+        .language-switch button {
+            background: var(--white);
+            color: var(--text);
+            border: none;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
         }
 
-        h1{
-            text-align:center;
-            color:#2563eb;
-            font-size:38px;
-            margin-bottom:10px;
-            word-wrap:break-word;
+        .language-switch button.active {
+            background: var(--primary);
+            color: var(--white);
         }
 
-        .subtitle{
-            text-align:center;
-            font-size:18px;
-            color:#475569;
-            margin-bottom:30px;
-            line-height:1.6;
+        /* Profile */
+
+        .profile {
+            text-align: center;
+            padding-bottom: 28px;
         }
 
-        .intro{
-            text-align:center;
-            font-size:17px;
-            line-height:1.8;
-            margin-bottom:35px;
+        h1 {
+            color: var(--primary);
+            font-size: 40px;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
         }
 
-        .links{
-            display:flex;
-            flex-direction:column;
-            gap:18px;
+        .professional-title {
+            font-size: 21px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 12px;
         }
 
-        .link-card{
-            background:#2563eb;
-            color:white;
-            text-decoration:none;
-            padding:18px;
-            border-radius:14px;
-            display:flex;
-            align-items:center;
-            gap:15px;
-            font-size:17px;
-            font-weight:bold;
-            transition:0.3s;
-            width:100%;
-            overflow:hidden;
-            word-break:break-word;
+        .subtitle {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.8;
         }
 
-        .link-card:hover{
-            background:#1d4ed8;
-            transform:translateY(-2px);
+        .location {
+            color: var(--text);
+            font-size: 14px;
+            margin-top: 8px;
         }
 
-        .link-card i{
-            font-size:26px;
-            min-width:30px;
+        .location i {
+            margin-right: 5px;
         }
 
-        .footer{
-            text-align:center;
-            margin-top:30px;
-            color:#64748b;
-            font-size:14px;
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 9px 15px;
+            background: #F0FDF4;
+            color: #166534;
+            border: 1px solid #DCFCE7;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        /* RESPONSIVE */
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #16A34A;
+        }
 
-        @media(max-width:768px){
+        /* Sections */
 
-            .card{
-                padding:30px;
+        .section {
+            border-top: 1px solid var(--border);
+            padding-top: 26px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 21px;
+            margin-bottom: 20px;
+            color: var(--heading);
+        }
+
+        .intro {
+            text-align: center;
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* Areas of expertise */
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .expertise-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 12px;
+            text-align: center;
+            background: var(--white);
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 125px;
+        }
+
+        .expertise-card:hover {
+            border-color: var(--primary);
+            background: var(--light-blue);
+            transform: translateY(-3px);
+        }
+
+        .expertise-card i {
+            color: var(--primary);
+            font-size: 27px;
+            margin-bottom: 14px;
+        }
+
+        .expertise-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Contact links */
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .link-card .main-icon {
+            font-size: 23px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .link-card .arrow {
+            margin-left: auto;
+            font-size: 13px;
+        }
+
+        .linkedin {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .linkedin:hover {
+            background: var(--secondary);
+        }
+
+        .github {
+            background: var(--heading);
+            color: var(--white);
+        }
+
+        .github:hover {
+            background: #1E293B;
+        }
+
+        .email {
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--heading);
+        }
+
+        .email .main-icon {
+            color: var(--primary);
+        }
+
+        .email:hover {
+            background: var(--light-blue);
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding-top: 22px;
+            text-align: center;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        /* Accessibility */
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #93C5FD;
+            outline-offset: 4px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 768px) {
+
+            .card {
+                padding: 30px;
             }
 
-            h1{
-                font-size:32px;
+            h1 {
+                font-size: 34px;
             }
 
-            .subtitle{
-                font-size:16px;
+            .professional-title {
+                font-size: 19px;
             }
 
-            .intro{
-                font-size:16px;
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-
-            .link-card{
-                font-size:15px;
-                padding:16px;
-            }
-
         }
 
-        @media(max-width:480px){
+        @media (max-width: 480px) {
 
-            body{
-                padding:15px;
+            body {
+                padding: 15px;
+                align-items: flex-start;
             }
 
-            .card{
-                padding:22px;
-                border-radius:16px;
+            .card {
+                padding: 22px 18px;
+                border-radius: 15px;
             }
 
-            .top{
-                justify-content:center;
+            .top {
+                margin-bottom: 25px;
             }
 
-            button{
-                width:100%;
-                max-width:180px;
+            h1 {
+                font-size: 30px;
             }
 
-            h1{
-                font-size:28px;
+            .professional-title {
+                font-size: 17px;
             }
 
-            .subtitle{
-                font-size:15px;
+            .subtitle {
+                font-size: 13px;
             }
 
-            .intro{
-                font-size:15px;
-                line-height:1.7;
+            .intro {
+                font-size: 14px;
+                line-height: 1.8;
             }
 
-            .link-card{
-                font-size:14px;
-                padding:14px;
-                gap:12px;
+            .section-title {
+                font-size: 19px;
             }
 
-            .link-card i{
-                font-size:22px;
+            .expertise-grid {
+                gap: 10px;
             }
 
+            .expertise-card {
+                padding: 18px 8px;
+                min-height: 115px;
+            }
+
+            .expertise-card h3 {
+                font-size: 12px;
+            }
+
+            .expertise-card i {
+                font-size: 24px;
+            }
+
+            .link-card {
+                padding: 15px 12px;
+                font-size: 13px;
+                gap: 10px;
+            }
+
+            .availability {
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                transition: none !important;
+            }
+
+            .expertise-card:hover,
+            .link-card:hover {
+                transform: none;
+            }
         }
 
     </style>
@@ -202,102 +395,369 @@
 
 <body>
 
-<div class="container">
+    <main class="container">
 
-    <div class="card">
+        <div class="card">
 
-        <div class="top">
-            <button onclick="changeLanguage()">
-                FR / EN
-            </button>
+            <!-- Language switch -->
+
+            <div class="top">
+                <div class="language-switch" aria-label="Language">
+
+                    <button id="en-btn"
+                        class="active"
+                        aria-pressed="true"
+                        onclick="setLanguage('en')">
+                        EN
+                    </button>
+
+                    <button id="fr-btn"
+                        aria-pressed="false"
+                        onclick="setLanguage('fr')">
+                        FR
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Professional profile -->
+
+            <header class="profile">
+
+                <h1>Hadil Barzani</h1>
+
+                <p class="professional-title" id="professional-title">
+                    Data Science & AI Engineering Student
+                </p>
+
+                <p class="subtitle" id="subtitle">
+                    Third-Year Engineering Student in Knowledge Engineering
+                    and Data Science (ICSD)<br>
+                    School of Information Sciences (ESI)
+                </p>
+
+                <p class="location">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span id="location">Rabat, Morocco</span>
+                </p>
+
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    <span id="availability">
+                        Open to PFE opportunities
+                    </span>
+                </div>
+
+            </header>
+
+            <!-- About me -->
+
+            <section class="section">
+
+                <h2 class="section-title" id="about-title">
+                    About Me
+                </h2>
+
+                <p class="intro" id="intro">
+                    I am a Data Science engineering student interested
+                    in transforming data into actionable insights and
+                    developing intelligent solutions. Curious and motivated,
+                    I enjoy exploring new technologies and applying my
+                    knowledge to real-world challenges. I am currently
+                    seeking a final-year internship to further develop
+                    my skills and contribute to meaningful projects.
+                </p>
+
+            </section>
+
+            <!-- Areas of expertise -->
+
+            <section class="section">
+
+                <h2 class="section-title" id="expertise-title">
+                    Areas of Expertise
+                </h2>
+
+                <div class="expertise-grid">
+
+                    <div class="expertise-card">
+                        <i class="fa-solid fa-chart-column"
+                            aria-hidden="true"></i>
+                        <h3 id="bi">Business Intelligence</h3>
+                    </div>
+
+                    <div class="expertise-card">
+                        <i class="fa-solid fa-chart-line"
+                            aria-hidden="true"></i>
+                        <h3 id="analytics">Data Analytics</h3>
+                    </div>
+
+                    <div class="expertise-card">
+                        <i class="fa-solid fa-brain"
+                            aria-hidden="true"></i>
+                        <h3 id="ml">Machine Learning</h3>
+                    </div>
+
+                    <div class="expertise-card">
+                        <i class="fa-solid fa-network-wired"
+                            aria-hidden="true"></i>
+                        <h3 id="dl">Deep Learning</h3>
+                    </div>
+
+                    <div class="expertise-card">
+                        <i class="fa-solid fa-language"
+                            aria-hidden="true"></i>
+                        <h3 id="nlp">
+                            Natural Language Processing
+                        </h3>
+                    </div>
+
+                    <div class="expertise-card">
+                        <i class="fa-solid fa-robot"
+                            aria-hidden="true"></i>
+                        <h3 id="agents">
+                            AI Agents & Generative AI
+                        </h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Contact -->
+
+            <section class="section">
+
+                <h2 class="section-title" id="contact-title">
+                    Connect With Me
+                </h2>
+
+                <div class="links">
+
+                    <a class="link-card linkedin"
+                        href="https://www.linkedin.com/in/hadil-barzani-428983331/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-linkedin main-icon"
+                            aria-hidden="true"></i>
+
+                        <span>LinkedIn · Hadil BARZANI</span>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"
+                            aria-hidden="true"></i>
+
+                    </a>
+
+                    <a class="link-card github"
+                        href="https://github.com/HB-BH2005"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-github main-icon"
+                            aria-hidden="true"></i>
+
+                        <span>GitHub · HB-BH2005</span>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"
+                            aria-hidden="true"></i>
+
+                    </a>
+
+                    <!-- Replace with your professional email -->
+
+                    <a class="link-card email"
+                        href="mailto:hadilbarzani18@gmail.com">
+
+                        <i class="fa-solid fa-envelope main-icon"
+                            aria-hidden="true"></i>
+
+                        <span id="email-label">Contact me by email</span>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"
+                            aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+
+            <footer class="footer">
+                © <span id="year">2026</span> Hadil Barzani
+            </footer>
+
         </div>
 
-        <h1>Hadil Barzani</h1>
+    </main>
 
-        <p class="subtitle" id="subtitle">
-            2nd Year Knowledge Engineering and Data Science Student at the School of Information Sciences | Seeking PFA Internship
-        </p>
+    <script>
 
-        <p class="intro" id="intro">
-            I am a passionate student interested in machine learning,
-            data analysis, and software development.
-            Curious and motivated, I enjoy learning new technologies
-            and taking on challenging projects.
-            Currently seeking a PFA internship opportunity.
-        </p>
+        const translations = {
 
-        <div class="links">
+            en: {
 
-            <a class="link-card"
-               href="https://www.linkedin.com/in/hadil-barzani-428983331?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-               target="_blank">
+                "professional-title":
+                    "Data Science & AI Engineering Student",
 
-                <i class="fa-brands fa-linkedin"></i>
-                LinkedIn : Hadil BARZANI
+                "subtitle":
+                    "Third-Year Engineering Student in Knowledge Engineering and Data Science (ICSD)<br>School of Information Sciences (ESI)",
 
-            </a>
+                "location":
+                    "Rabat, Morocco",
 
-            <a class="link-card"
-               href="https://github.com/HB-BH2005"
-               target="_blank">
+                "availability":
+                    "Open to PFE opportunities",
 
-                <i class="fa-brands fa-github"></i>
-                GitHub : HB-BH2005
+                "about-title":
+                    "About Me",
 
-            </a>
+                "intro":
+                    "I am a Data Science engineering student interested in transforming data into actionable insights and developing intelligent solutions. Curious and motivated, I enjoy exploring new technologies and applying my knowledge to real-world challenges. I am currently seeking a final-year internship to further develop my skills and contribute to meaningful projects.",
 
-        </div>
+                "expertise-title":
+                    "Areas of Expertise",
 
-        <div class="footer">
-            © 2026 Hadil Barzani
-        </div>
+                "bi":
+                    "Business Intelligence",
 
-    </div>
+                "analytics":
+                    "Data Analytics",
 
-</div>
+                "ml":
+                    "Machine Learning",
 
-<script>
+                "dl":
+                    "Deep Learning",
 
-    let english = true;
+                "nlp":
+                    "Natural Language Processing",
 
-    function changeLanguage(){
+                "agents":
+                    "AI Agents & Generative AI",
 
-        const subtitle = document.getElementById("subtitle");
-        const intro = document.getElementById("intro");
+                "contact-title":
+                    "Connect With Me",
 
-        if(english){
+                "email-label":
+                    "Contact me by email"
 
-            subtitle.innerHTML =
-                "Étudiante en 2ème année d’Ingénierie des Connaissances et Science des Données à l’École des Sciences de l’Information | Recherche de stage PFA";
+            },
 
-            intro.innerHTML = `
-                Je suis une étudiante passionnée par le machine learning,
-                l’analyse de données et le développement logiciel.
-                Curieuse et motivée, j’aime découvrir de nouvelles technologies
-                et relever de nouveaux défis.
-                Actuellement à la recherche d’un stage PFA.
-            `;
+            fr: {
 
-            english = false;
+                "professional-title":
+                    "Étudiante ingénieure en Data Science et Intelligence Artificielle",
 
-        }else{
+                "subtitle":
+                    "Étudiante en 3ᵉ année du cycle ingénieur en Ingénierie des Connaissances et Sciences des Données (ICSD)<br>École des Sciences de l’Information (ESI)",
 
-            subtitle.innerHTML =
-                "2nd Year Knowledge Engineering and Data Science Student at the School of Information Sciences | Seeking PFA Internship";
+                "location":
+                    "Rabat, Maroc",
 
-            intro.innerHTML = `
-                I am a passionate student interested in machine learning,
-                data analysis, and software development.
-                Curious and motivated, I enjoy learning new technologies
-                and taking on challenging projects.
-                Currently seeking a PFA internship opportunity.
-            `;
+                "availability":
+                    "À la recherche d’un stage PFE",
 
-            english = true;
+                "about-title":
+                    "À propos de moi",
+
+                "intro":
+                    "Étudiante ingénieure spécialisée en Data Science, je m’intéresse à la valorisation des données et à la conception de solutions intelligentes. Curieuse et motivée, j’aime découvrir de nouvelles technologies et appliquer mes connaissances à des problématiques concrètes. Je suis actuellement à la recherche d’un stage PFE pour approfondir mes compétences et contribuer à des projets concrets.",
+
+                "expertise-title":
+                    "Domaines de compétences",
+
+                "bi":
+                    "Business Intelligence",
+
+                "analytics":
+                    "Analyse de données",
+
+                "ml":
+                    "Machine Learning",
+
+                "dl":
+                    "Deep Learning",
+
+                "nlp":
+                    "Traitement automatique du langage naturel",
+
+                "agents":
+                    "Agents IA et IA générative",
+
+                "contact-title":
+                    "Me contacter",
+
+                "email-label":
+                    "Me contacter par e-mail"
+
+            }
+
+        };
+
+        function setLanguage(lang) {
+
+            if (!translations[lang]) return;
+
+            document.documentElement.lang = lang;
+
+            Object.keys(translations[lang]).forEach(id => {
+
+                const element = document.getElementById(id);
+
+                if (element) {
+
+                    if (id === "subtitle") {
+                        element.innerHTML = translations[lang][id];
+                    } else {
+                        element.textContent = translations[lang][id];
+                    }
+
+                }
+
+            });
+
+            document.getElementById("en-btn")
+                .classList.toggle("active", lang === "en");
+
+            document.getElementById("fr-btn")
+                .classList.toggle("active", lang === "fr");
+
+            document.getElementById("en-btn")
+                .setAttribute("aria-pressed", lang === "en");
+
+            document.getElementById("fr-btn")
+                .setAttribute("aria-pressed", lang === "fr");
+
+            try {
+                localStorage.setItem("preferredLanguage", lang);
+            } catch (error) {
+                // Language switching still works without storage.
+            }
+
         }
-    }
 
-</script>
+        // Automatically update the copyright year.
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Restore the preferred language.
+
+        let savedLanguage = "en";
+
+        try {
+            savedLanguage =
+                localStorage.getItem("preferredLanguage") || "en";
+        } catch (error) {
+            // English remains the default language.
+        }
+
+        setLanguage(savedLanguage);
+
+    </script>
 
 </body>
 </html>
